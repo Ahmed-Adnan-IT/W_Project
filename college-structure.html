@@ -1,0 +1,1214 @@
+<div>
+
+<style>
+:root{
+  --bg:#f6f9fc;
+  --card:#ffffff;
+  --accent:#0a66c2;
+  --muted:#6b7280;
+  --shadow:0 4px 12px rgba(2,6,23,0.06);
+  --gap-vertical:1.75rem;
+  --dean-main:#fef08a;
+  --dean-light1:#fef9c3;
+  --dean-light2:#fefce8;
+  --admin-main:#60a5fa;
+  --admin-light1:#93c5fd;
+  --admin-light2:#dbeafe;
+  --academic-main:#fb923c;
+  --academic-light1:#fdba74;
+  --academic-light2:#fed7aa;
+  --line:#94a3b8;
+}
+
+*{box-sizing:border-box}
+.org-wrapper{
+  margin:0;
+  padding:1rem;
+  font-family:"Tahoma","Arial",sans-serif;
+  background:var(--bg);
+  color:#000;
+  -webkit-font-smoothing:antialiased;
+  font-size:0.9rem;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+#about-section .info-header{
+  background-color:#00C389;
+  color:#000000;
+  font-size:1.4rem;
+  font-weight:800;
+  padding:1rem 1.5rem;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
+  text-align:center;
+  max-width:80%;
+  margin:0 auto;
+  border-radius:0.75rem;
+}
+
+.org-page{
+  max-width:80rem;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap-vertical);
+}
+
+/* رأس الصفحة */
+header.org-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:1rem;
+}
+header.org-header .logo{
+  width:7rem;
+  height:7rem;
+  border-radius:50%;
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #cbd5e1;
+  overflow:hidden;
+}
+header.org-header .logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+header.org-header .title-block{
+  flex:1;
+  text-align:center;
+}
+header.org-header .title-block .main-title{
+  font-size:1.4rem;
+  font-weight:800;
+}
+header.org-header .title-block .sub-title{
+  font-size:1.2rem;
+  font-weight:700;
+  color:#334155;
+}
+header.org-header .title-block .college-title{
+  font-size:1.1rem;
+  font-weight:600;
+  color:#475569;
+}
+
+/* خطوط الربط الهرمية */
+.connector{
+  width:2px;
+  height:1.1rem;
+  background:var(--line);
+  border-radius:1px;
+  margin:0 auto;
+}
+
+/* العميد */
+section.dean-section{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:0;
+}
+.dean-section .council-chip{
+  background:linear-gradient(135deg,#86efac,#6ee7b7);
+  border:2px solid #22c55e;
+  border-radius:999px;
+  padding:0.7rem 2.5rem;
+  font-weight:800;
+  font-size:1.1rem;
+  box-shadow:var(--shadow);
+}
+figure.dean-card{
+  margin:0;
+  background:linear-gradient(135deg,var(--dean-main),#fef9c3);
+  padding:1.6rem 2.3rem;
+  border-radius:1.1rem;
+  box-shadow:0 6px 18px rgba(2,6,23,0.12);
+  border:3px solid #eab308;
+  display:flex;
+  align-items:center;
+  gap:1.4rem;
+  min-width:24rem;
+}
+.dean-card .avatar{
+  width:6rem;
+  height:6rem;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid #eab308;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.dean-card .avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 25%;
+}
+.dean-card figcaption{ text-align:right; }
+.dean-card .name{
+  font-weight:800;
+  font-size:1.35rem;
+  color:#000;
+}
+.dean-card .role{
+  font-weight:700;
+  font-size:1.05rem;
+  color:#854d0e;
+}
+
+/* بطاقات العميد */
+section.dean-linked{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  flex-wrap:wrap;
+  margin-top:0.25rem;
+}
+
+/* البطاقة العامة */
+.dropdown-card{
+  background:var(--dean-light1);
+  border:2px solid #eab308;
+  border-radius:0.7rem;
+  box-shadow:var(--shadow);
+  padding:0.6rem 0.7rem;
+  font-weight:700;
+  font-size:0.95rem;
+  cursor:pointer;
+  position:relative;
+  transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
+  width:16rem;
+}
+.dropdown-card:hover{
+  box-shadow:0 8px 20px rgba(15,23,42,0.2);
+  border-color:#ca8a04;
+}
+
+/* عند الإغلاق والفتح – تكبير padding عرضي عند الفتح */
+.dropdown-card.collapsed{
+  font-size:0.95rem;
+  padding:0.7rem 1.2rem;
+}
+.dropdown-card.expanded{
+  font-size:0.9rem;
+  padding:1.0rem 1.6rem;
+}
+
+/* بطاقة الشعب العريضة للعميد */
+.dropdown-card[data-dropdown="dean-sections"]{ width:32rem; }
+
+.dropdown-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+}
+.dropdown-header span{
+  flex:1;
+  text-align:center;
+}
+.dropdown-header:focus-visible,
+.section-title:focus-visible,
+.division-header:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+  border-radius:0.35rem;
+}
+.dropdown-toggle-icon{
+  flex:0 0 auto;
+  font-size:0.9rem;
+  line-height:1;
+  padding-inline:0.25rem;
+}
+.count-badge{
+  flex:0 0 auto !important;
+  background:rgba(0,0,0,0.1);
+  border-radius:999px;
+  font-size:0.7rem;
+  font-weight:700;
+  padding:0.1rem 0.5rem;
+  min-width:1.5rem;
+}
+.dropdown-content{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease, padding-top 0.3s ease;
+  padding-top:0;
+}
+
+.dropdown-card.active-zoom{
+  transform:scale(1.2);
+  z-index:5;
+}
+.dean-linked .dropdown-card.shrink{
+  transform:scale(0.9);
+  opacity:0.9;
+}
+
+/* قوائم داخلية */
+.side-list{
+  display:flex;
+  flex-direction:column;
+  gap:0.35rem;
+  margin-top:0.5rem;
+  max-height:50vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+.unit-box{
+  background:var(--dean-light2);
+  border:1px solid #facc15;
+  border-radius:0.4rem;
+  box-shadow:var(--shadow);
+  padding:0.35rem 0.5rem;
+  font-weight:600;
+  font-size:0.8rem;
+  line-height:1.4;
+  text-align:center;
+  min-height:3.2rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.unit-box:hover{
+  transform:scale(1.03);
+  border-color:#ca8a04;
+  box-shadow:0 4px 10px rgba(15,23,42,0.2);
+}
+.unit-box-small{ min-height:2.2rem; }
+
+/* شبكات الأقسام */
+.depts-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0.25rem;
+  max-height:50vh;
+  overflow-y:auto;
+}
+.bottom-sections{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0.5rem;
+  margin-top:0.6rem;
+  max-height:50vh;
+  overflow-y:auto;
+  padding-inline:0.1rem;
+}
+.section-group{ text-align:center; }
+.section-title{
+  background:var(--dean-light1);
+  border:2px solid #eab308;
+  padding:0.25rem 0.35rem;
+  border-radius:0.4rem;
+  box-shadow:var(--shadow);
+  font-weight:700;
+  font-size:0.8rem;
+  margin-bottom:0.25rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.25rem;
+  cursor:pointer;
+  min-height:2.1rem;
+  transition:transform 0.2s ease, border-color 0.2s ease;
+}
+.section-title span:first-child{ flex:1;text-align:center; }
+.section-title:hover{
+  transform:scale(1.03);
+  border-color:#ca8a04;
+}
+.section-title.leaf{ cursor:default; }
+.section-toggle-icon{
+  flex:0 0 auto;
+  font-size:0.85rem;
+  line-height:1;
+  padding-inline:0.2rem;
+}
+.section-items{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease, margin-top 0.3s ease;
+  margin-top:0;
+}
+.section-items-inner{
+  display:flex;
+  flex-direction:column;
+  gap:0.3rem;
+  margin-top:0.25rem;
+}
+.section-item{
+  background:var(--dean-light2);
+  border:1px solid #fef9c3;
+  border-radius:0.35rem;
+  box-shadow:var(--shadow);
+  padding:0.25rem 0.35rem;
+  font-weight:600;
+  font-size:0.78rem;
+  line-height:1.4;
+  text-align:center;
+  min-height:2.1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.2s ease;
+}
+.section-item:hover{ transform:scale(1.05); }
+
+/* صف المعاونين */
+section.assistants{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:3.5rem;
+  flex-wrap:wrap;
+  margin-top:1.5rem;
+}
+
+/* بطاقة المعاون */
+.assistant{
+  text-align:center;
+  max-width:28rem;
+}
+.assistant-card{
+  padding:1.4rem 2.2rem;
+  border-radius:1.1rem;
+  box-shadow:0 6px 18px rgba(2,6,23,0.12);
+  border:2px solid;
+  display:flex;
+  align-items:center;
+  gap:1.2rem;
+  justify-content:center;
+  cursor:pointer;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+.assistant-card.active-zoom{
+  transform:scale(1.06);
+  box-shadow:0 10px 25px rgba(15,23,42,0.25);
+}
+.assistant-card .avatar{
+  width:5.5rem;
+  height:5.5rem;
+  border-radius:50%;
+  background:#ffffff;
+  border:2px solid;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.assistant-card .avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+}
+.assistant-card .info{ text-align:right; }
+.assistant-card .name{
+  font-weight:700;
+  font-size:1.15rem;
+}
+.assistant-card .role{
+  font-weight:600;
+  font-size:0.95rem;
+  margin-top:0.25rem;
+  color:#111827;
+}
+
+/* ألوان المعاونين */
+.assistant.admin .assistant-card{
+  background:linear-gradient(135deg,var(--admin-main),var(--admin-light1));
+  border-color:#2563eb;
+}
+.assistant.admin .assistant-card .avatar{ border-color:#2563eb; }
+.assistant.academic .assistant-card{
+  background:linear-gradient(135deg,var(--academic-main),var(--academic-light1));
+  border-color:#ea580c;
+}
+.assistant.academic .assistant-card .avatar{ border-color:#ea580c; }
+
+/* تموضع البطاقات الأم للمعاونين تحت كل معاون وفي الوسط */
+.assistant-dropdown{
+  margin-top:0.9rem;
+  display:flex;
+  justify-content:center;
+}
+.assistant-dropdown .dropdown-card{
+  width:20rem;
+}
+
+/* لون البطاقات الأم حسب لون كل معاون */
+.assistant.admin .assistant-dropdown .dropdown-card{
+  background:var(--admin-light1);
+  border-color:#2563eb;
+}
+.assistant.academic .assistant-dropdown .dropdown-card{
+  background:var(--academic-light1);
+  border-color:#ea580c;
+}
+
+/* بدون سكروول داخلي للمعاونين */
+.assistant-dropdown .dropdown-content{
+  padding-top:0.4rem;
+}
+
+/* وحدات المعاونين */
+.assistant.admin .side-list .unit-box{
+  background:var(--admin-light2);
+  border-color:#93c5fd;
+}
+.assistant.academic .side-list .unit-box{
+  background:var(--academic-light2);
+  border-color:#fdba74;
+}
+
+/* شعب المعاونين */
+.divisions{
+  display:flex;
+  flex-direction:column;
+  gap:0.5rem;
+  margin-top:0.6rem;
+}
+.division{
+  border-radius:0.5rem;
+  box-shadow:var(--shadow);
+  border:2px solid;
+  padding:0.35rem 0.5rem;
+  font-weight:700;
+  font-size:0.8rem;
+  text-align:center;
+}
+.division-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.division.leaf .division-header{ cursor:default; justify-content:center; }
+.division-toggle-icon{
+  font-size:0.9rem;
+  margin-right:0.25rem;
+}
+.division-units{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.3s ease, margin-top 0.3s ease;
+  margin-top:0;
+}
+.division.admin{
+  background:var(--admin-light1);
+  border-color:#60a5fa;
+}
+.division.academic{
+  background:var(--academic-light1);
+  border-color:#fb923c;
+}
+.units{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0.3rem;
+  margin-top:0.35rem;
+}
+.unit{
+  border-radius:0.35rem;
+  box-shadow:var(--shadow);
+  border:1px solid;
+  padding:0.25rem 0.35rem;
+  font-weight:600;
+  font-size:0.78rem;
+  text-align:center;
+  min-height:2.1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform 0.2s ease;
+}
+.unit.admin{
+  background:var(--admin-light2);
+  border-color:#93c5fd;
+}
+.unit.academic{
+  background:var(--academic-light2);
+  border-color:#fdba74;
+}
+.unit:hover{ transform:scale(1.05); }
+
+/* وحدة منفردة تمتد على عرض الشبكة */
+.units .unit.full-width{ grid-column:1 / -1; }
+
+/* تجعل النص داخل مربعات الوحدات أسود وغامق وفي الوسط */
+.dean-linked .dropdown-card .dropdown-header span,
+.assistant.admin .assistant-dropdown .dropdown-card .dropdown-header span,
+.assistant.academic .assistant-dropdown .dropdown-card .dropdown-header span{
+  color:#000 !important;
+  font-weight:700 !important;
+  text-align:center !important;
+}
+
+/* ترتيب ومحاذاة رؤوس مربعات المعاونين في الوسط */
+.assistant-dropdown .dropdown-card .dropdown-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.35rem;
+}
+.assistant-dropdown .dropdown-card .dropdown-header span{
+  color:#000 !important;
+  font-weight:700 !important;
+  text-align:center !important;
+}
+
+/* توقيع الإعداد */
+.credit-chip{
+  margin:1.5rem auto 0;
+  display:inline-block;
+  background:#fef9c3;
+  border:1px solid #eab308;
+  border-radius:999px;
+  padding:0.35rem 1.2rem;
+  font-weight:700;
+  font-size:0.8rem;
+  color:#713f12;
+  box-shadow:var(--shadow);
+}
+
+/* احترام تفضيل تقليل الحركة */
+@media (prefers-reduced-motion:reduce){
+  .org-wrapper *{ transition:none !important; }
+}
+
+/* تجاوب */
+@media (max-width:768px){
+  .org-wrapper{font-size:0.85rem;padding:0.75rem;}
+  header.org-header{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  header.org-header .logo{width:5rem;height:5rem;}
+  .dean-linked,
+  section.assistants{
+    flex-direction:column;
+    align-items:center;
+  }
+  .dropdown-card{ width:18rem; }
+  .dropdown-card[data-dropdown="dean-sections"]{ width:18rem; }
+  .bottom-sections{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .assistant{ max-width:22rem; }
+  .assistant-card{ padding:1rem 1.4rem; }
+  .assistant-dropdown .dropdown-card{ width:18rem; }
+  figure.dean-card{ min-width:0; width:100%; max-width:22rem; padding:1.1rem 1.3rem; }
+}
+@media (max-width:480px){
+  .dropdown-card{
+    width:100%;
+    max-width:20rem;
+  }
+  .dropdown-card[data-dropdown="dean-sections"]{
+    width:100%;
+    max-width:20rem;
+  }
+  .bottom-sections{ grid-template-columns:1fr; }
+}
+</style>
+
+<div class="org-wrapper" dir="rtl">
+
+<section id="about-section">
+  <div class="info-header">هيكلية الكلية</div>
+</section>
+<br><br>
+
+<main class="org-page" aria-label="الهيكل التنظيمي لكلية البوليتكنك - كربلاء">
+
+  <!-- رأس -->
+  <header class="org-header">
+    <div class="logo">
+      <img src="https://ikr.atu.edu.iq/wp-content/uploads/2025/10/وزارة_البحث_والتعليم_العالي.png" alt="شعار وزارة التعليم العالي">
+    </div>
+    <div class="title-block">
+      <div class="main-title">وزارة التعليم العالي والبحث العلمي</div>
+      <br>
+      <div class="sub-title">جامعة الفرات الأوسط التقنية</div>
+      <div class="college-title">كلية البوليتكنك - كربلاء</div>
+    </div>
+    <div class="logo">
+      <img src="https://ikr.atu.edu.iq/wp-content/uploads/2025/10/شعار-الجامعة-2-2.png" alt="شعار جامعة الفرات الأوسط التقنية">
+    </div>
+  </header>
+
+  <!-- مجلس الكلية والعميد -->
+  <section class="dean-section" aria-label="مجلس الكلية والعميد">
+    <div class="council-chip">مجلس الكلية</div>
+    <div class="connector" aria-hidden="true"></div>
+    <figure class="dean-card">
+      <div class="avatar">
+        <img src="https://ikr.atu.edu.iq/wp-content/uploads/2025/10/العميد-فاضل-محمد-ظاهر.jpg" alt="العميد">
+      </div>
+      <figcaption>
+        <div class="name">أ.د. فاضل محمد ظاهر</div>
+        <div class="role">العميد</div>
+      </figcaption>
+    </figure>
+    <div class="connector" aria-hidden="true"></div>
+  </section>
+
+  <!-- بطاقات العميد -->
+  <section class="dean-linked" aria-label="الأقسام والشعب والوحدات المرتبطة بالعميد">
+
+    <article aria-label="الأقسام العلمية">
+      <div class="dropdown-card collapsed" data-dropdown="dean-depts">
+        <div class="dropdown-header">
+          <span>الأقسام العلمية</span>
+          <span class="dropdown-toggle-icon">▼</span>
+        </div>
+        <div class="dropdown-content">
+          <div class="side-list depts-grid">
+            <div class="unit-box">قسم هندسة التقنيات الميكانيكية</div>
+            <div class="unit-box">قسم تقنيات المحاسبة</div>
+            <div class="unit-box">قسم تقنيات الهندسة الكهربائية</div>
+            <div class="unit-box">قسم تقنيات صحة المجتمع</div>
+            <div class="unit-box">قسم تقنيات إدارة الأعمال</div>
+            <div class="unit-box">قسم هندسة تكنلوجيا المعلومات</div>
+            <div class="unit-box">قسم هندسة تقنيات البناء والانشاءات</div>
+            <div class="unit-box">قسم تقنيات السياحة</div>
+            <div class="unit-box">قسم هندسة تقنيات الطاقة المتجددة</div>
+            <div class="unit-box">قسم تقنيات المختبرات الطبية</div>
+            <div class="unit-box">قسم تقنيات المالية والمصرفية</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article aria-label="الشعب المرتبطة بالسيد العميد">
+      <div class="dropdown-card collapsed" data-dropdown="dean-sections">
+        <div class="dropdown-header">
+          <span>الشعب المرتبطة بالسيد العميد</span>
+          <span class="dropdown-toggle-icon">▼</span>
+        </div>
+        <div class="dropdown-content">
+          <div class="bottom-sections">
+
+            <div class="section-group" data-section="permits">
+              <div class="section-title">
+                <span>شعبة التصاريح الامنية والمتابعة</span>
+                <span class="section-toggle-icon">▼</span>
+              </div>
+              <div class="section-items">
+                <div class="section-items-inner">
+                  <div class="section-item">وحدة الصادر والوارد</div>
+                  <div class="section-item">وحدة التصاريح الامنية</div>
+                  <div class="section-item">وحدة المعلومات</div>
+                  <div class="section-item">وحدة السلامة والامن</div>
+                  <div class="section-item">وحدة المتابعة</div>
+                  <div class="section-item">وحدة الاستعلامات</div>
+                  <div class="section-item">وحدة الحراسات الليلية</div>
+                  <div class="section-item">وحدة الباجات والتخاويل</div>
+                  <div class="section-item">وحدة الكاميرات</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-group" data-section="activities">
+              <div class="section-title">
+                <span>شعبة النشاطات الطلابية</span>
+                <span class="section-toggle-icon">▼</span>
+              </div>
+              <div class="section-items">
+                <div class="section-items-inner">
+                  <div class="section-item">وحدة النشاطات الرياضية</div>
+                  <div class="section-item">وحدة النشاطات الكشفية</div>
+                  <div class="section-item">وحدة النشاطات الفنية</div>
+                  <div class="section-item">وحدة النشاطات الثقافية</div>
+                  <div class="section-item">وحدة العمل التطوعي</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-group" data-section="media">
+              <div class="section-title">
+                <span>شعبة الاعلام والاتصال الحكومي</span>
+                <span class="section-toggle-icon">▼</span>
+              </div>
+              <div class="section-items">
+                <div class="section-items-inner">
+                  <div class="section-item">وحدة الاعلام</div>
+                  <div class="section-item">وحدة العلاقات العامة</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-group" data-section="audit">
+              <div class="section-title leaf">
+                <span>شعبة التدقيق والرقابة الداخلية</span>
+              </div>
+            </div>
+
+            <div class="section-group" data-section="library">
+              <div class="section-title">
+                <span>شعبة المكتبة</span>
+                <span class="section-toggle-icon">▼</span>
+              </div>
+              <div class="section-items">
+                <div class="section-items-inner">
+                  <div class="section-item">وحدة الاستعارة</div>
+                  <div class="section-item">وحدة المكتبة الالكترونية</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section-group" data-section="quality">
+              <div class="section-title">
+                <span>شعبة ضمان الجودة والاداء</span>
+                <span class="section-toggle-icon">▼</span>
+              </div>
+              <div class="section-items">
+                <div class="section-items-inner">
+                  <div class="section-item">وحدة تقويم الاداء</div>
+                  <div class="section-item">وحدة ضمان الجودة</div>
+                  <div class="section-item">وحدة التدريب والدعم الفني</div>
+                  <div class="section-item">وحدة اعتماد المختبرات</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article aria-label="الوحدات المرتبطة بالسيد العميد">
+      <div class="dropdown-card collapsed" data-dropdown="dean-units">
+        <div class="dropdown-header">
+          <span>الوحدات المرتبطة بالسيد العميد</span>
+          <span class="dropdown-toggle-icon">▼</span>
+        </div>
+        <div class="dropdown-content">
+          <div class="side-list">
+            <div class="unit-box">وحدة مكتب العميد</div>
+            <div class="unit-box">وحدة امانة مجلس الكلية</div>
+            <div class="unit-box">وحدة البريد المركزي والقلم السري</div>
+            <div class="unit-box">وحدة المعامل والورش الفنية</div>
+            <div class="unit-box">وحدة شؤون المواطنين</div>
+            <div class="unit-box">وحدة شؤون المرأة</div>
+            <div class="unit-box">وحدة العقود الحكومية</div>
+            <div class="unit-box">وحدة الترقيات العلمية</div>
+            <div class="unit-box">وحدة ذوي الاحتياجات الخاصة</div>
+            <div class="unit-box">وحدة الهياكل التنظيمية</div>
+            <div class="unit-box">وحدة متابعة تنفيذ برنامج الشفافية وحماية المال العام</div>
+            <div class="unit-box">وحدة الارشاد النفسي الجامعي</div>
+            <div class="unit-box">وحدة صندوق التعليم العالي</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- المعاونون -->
+  <section class="assistants" aria-label="المعاونون">
+
+    <article class="assistant admin" aria-label="معاون العميد للشؤون الادارية">
+      <div class="assistant-card">
+        <div class="avatar">
+          <img src="https://ikr.atu.edu.iq/wp-content/uploads/2025/12/علي-كاظم-المعاون-الاداري222.jpg" alt="معاون العميد للشؤون الادارية">
+        </div>
+        <div class="info">
+          <div class="name">أ.م د. علي كاظم</div>
+          <div class="role">معاون العميد للشؤون الادارية</div>
+        </div>
+      </div>
+
+      <div class="assistant-dropdown">
+        <div class="dropdown-card collapsed" data-dropdown="admin-divisions">
+          <div class="dropdown-header">
+            <span>الشعب والوحدات المرتبطة بالمعاون الاداري</span>
+            <span class="dropdown-toggle-icon">▼</span>
+          </div>
+          <div class="dropdown-content">
+            <div class="side-list">
+              <div class="unit-box unit-box-small">مكتب المعاون</div>
+              <div class="unit-box unit-box-small">وحدة الاعمار والمشاريع</div>
+            </div>
+
+            <div class="divisions">
+              <div class="division admin leaf" data-division="diwan">
+                <div class="division-header">
+                  <span>شعبة شؤون الديوان</span>
+                </div>
+              </div>
+
+              <div class="division admin" data-division="legal">
+                <div class="division-header">
+                  <span>الشعبة القانونية</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit admin">وحدة الحقوق والدعاوي</div>
+                    <div class="unit admin">وحدة الكفالات والتعهدات</div>
+                    <div class="unit admin full-width">وحدة الأملاك والسكن</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="division admin" data-division="it">
+                <div class="division-header">
+                  <span>شعبة تكنلوجيا المعلومات</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit admin">وحدة الانظمة والبرامجيات</div>
+                    <div class="unit admin">وحدة صيانة الحاسبات والشبكات</div>
+                    <div class="unit admin">وحدة التدريب الفني</div>
+                    <div class="unit admin">وحدة الموقع الالكتروني</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="division admin" data-division="finance">
+                <div class="division-header">
+                  <span>شعبة الشؤون المالية</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit admin">وحدة التوحيد</div>
+                    <div class="unit admin">وحدة الحسابات</div>
+                    <div class="unit admin">وحدة التخطيط المالي</div>
+                    <div class="unit admin">وحدة التجهيزات</div>
+                    <div class="unit admin">وحدة حسابات الخطة</div>
+                    <div class="unit admin">وحدة حساب الخزينة الموحد</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="division admin" data-division="hr">
+                <div class="division-header">
+                  <span>شعبة الموارد البشرية</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit admin">وحدة شؤون الموظفين</div>
+                    <div class="unit admin">وحدة شؤون التدريسيين</div>
+                    <div class="unit admin">وحدة التوظيف والملاك</div>
+                    <div class="unit admin">وحدة التقاعد</div>
+                    <div class="unit admin full-width">وحدة البيانات والاضابير</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="assistant academic" aria-label="معاون العميد للشؤون العلمية">
+      <div class="assistant-card">
+        <div class="avatar">
+          <img src="https://ikr.atu.edu.iq/wp-content/uploads/2025/10/محمد-فاضل-المعاون-شؤون-العلمية-و-الطلبة.png" alt="معاون العميد للشؤون العلمية">
+        </div>
+        <div class="info">
+          <div class="name">أ.م د. محمد فاضل نعمة</div>
+          <div class="role">معاون العميد للشؤون العلمية</div>
+        </div>
+      </div>
+
+      <div class="assistant-dropdown">
+        <div class="dropdown-card collapsed" data-dropdown="academic-divisions">
+          <div class="dropdown-header">
+            <span>الشعب والوحدات المرتبطة بالمعاون العلمي</span>
+            <span class="dropdown-toggle-icon">▼</span>
+          </div>
+          <div class="dropdown-content">
+            <div class="side-list">
+              <div class="unit-box unit-box-small">مكتب المعاون</div>
+              <div class="unit-box unit-box-small">وحدة التعليم المستمر</div>
+              <div class="unit-box unit-box-small">وحدة التأهيل والتوظيف</div>
+              <div class="unit-box unit-box-small">وحدة البعثات والعلاقات الثقافية</div>
+              <div class="unit-box unit-box-small">وحدة حقوق الانسان</div>
+              <div class="unit-box unit-box-small">وحدة البرنامج الحكومي</div>
+              <div class="unit-box unit-box-small">وحدة حدائق العلوم والتكنلوجيا</div>
+              <div class="unit-box">وحدة السلامة والامن الكيمياوي والبايولوجي والاشعاعي</div>
+            </div>
+
+            <div class="divisions">
+              <div class="division academic" data-division="scientific">
+                <div class="division-header">
+                  <span>شعبة الشؤون العلمية</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit academic full-width">وحدة إدارة أنظمة التحول الرقمي</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="division academic" data-division="studies">
+                <div class="division-header">
+                  <span>شعبة الدراسات والتخطيط</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit academic full-width">وحدة الأنظمة الدراسية</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="division academic" data-division="students">
+                <div class="division-header">
+                  <span>شعبة شؤون الطلبة والتسجيل</span>
+                  <span class="division-toggle-icon">▼</span>
+                </div>
+                <div class="division-units">
+                  <div class="units">
+                    <div class="unit academic">وحدة القبول والتسجيل</div>
+                    <div class="unit academic">وحدة تدقيق الوثائق</div>
+                    <div class="unit academic full-width">وحدة الخريجين والتصديقات</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <div>
+    <span class="credit-chip">إعداد شعبة ضمان الجودة والاداء</span>
+  </div>
+
+</main>
+
+<br>
+<br>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+
+  function setContentMaxHeight(el, ratio){
+    if(!el) return;
+    el.style.maxHeight = 'none';
+    var h = el.scrollHeight;
+    var maxH = window.innerHeight * (ratio || 0.6);
+    el.style.maxHeight = Math.min(h, maxH) + 'px';
+  }
+
+  /* إعادة حساب ارتفاع البطاقة الأم بعد انتهاء حركة العناصر الداخلية */
+  function refreshParentDropdown(el){
+    var parentDropdown = el.closest('.dropdown-card');
+    if(!parentDropdown || !parentDropdown.classList.contains('expanded')) return;
+    var parentContent = parentDropdown.querySelector('.dropdown-content');
+    setTimeout(function(){
+      setContentMaxHeight(parentContent, 0.8);
+    }, 320);
+  }
+
+  /* دعم لوحة المفاتيح: تفعيل العناصر القابلة للنقر بـ Enter أو المسافة */
+  function makeToggleAccessible(el, label){
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    el.setAttribute('aria-expanded','false');
+    if(label) el.setAttribute('aria-label', label);
+    el.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        el.click();
+      }
+    });
+  }
+
+  /* شارة عدد العناصر داخل كل بطاقة رئيسية */
+  document.querySelectorAll('.dropdown-card').forEach(function(card){
+    var content = card.querySelector('.dropdown-content');
+    var header  = card.querySelector('.dropdown-header');
+    if(!content || !header) return;
+    var count = content.querySelectorAll(
+      '.side-list > .unit-box, .section-group, .divisions > .division'
+    ).length;
+    if(count > 0){
+      var badge = document.createElement('span');
+      badge.className = 'count-badge';
+      badge.textContent = count;
+      header.insertBefore(badge, header.firstChild);
+    }
+  });
+
+  var dropdownCards = document.querySelectorAll('.dropdown-card');
+
+  dropdownCards.forEach(function(card){
+    var header = card.querySelector('.dropdown-header');
+    var content = card.querySelector('.dropdown-content');
+    var icon    = card.querySelector('.dropdown-toggle-icon');
+    if(!header || !content) return;
+
+    card.classList.add('collapsed');
+    makeToggleAccessible(header);
+
+    header.addEventListener('click', function(){
+      var inDeanRow = card.closest('.dean-linked') !== null;
+      var isOpen    = card.classList.contains('expanded');
+
+      if(isOpen){
+        content.style.maxHeight = '0px';
+        content.style.paddingTop = '0';
+        card.classList.remove('expanded','active-zoom');
+        card.classList.add('collapsed');
+        header.setAttribute('aria-expanded','false');
+        if(icon) icon.textContent = '▼';
+
+        if(inDeanRow){
+          document.querySelectorAll('.dean-linked .dropdown-card')
+            .forEach(function(c){ c.classList.remove('shrink','active-zoom'); });
+        }
+      }else{
+        if(inDeanRow){
+          document.querySelectorAll('.dean-linked .dropdown-card')
+            .forEach(function(c){
+              var cContent = c.querySelector('.dropdown-content');
+              var cHeader  = c.querySelector('.dropdown-header');
+              var cIcon    = c.querySelector('.dropdown-toggle-icon');
+              if(c !== card){
+                c.classList.remove('expanded','active-zoom','shrink');
+                c.classList.add('collapsed');
+                if(cContent){
+                  cContent.style.maxHeight = '0px';
+                  cContent.style.paddingTop = '0';
+                }
+                if(cHeader) cHeader.setAttribute('aria-expanded','false');
+                if(cIcon) cIcon.textContent = '▼';
+              }
+            });
+        }
+
+        content.style.paddingTop = '0.4rem';
+        card.classList.remove('collapsed');
+        card.classList.add('expanded');
+        header.setAttribute('aria-expanded','true');
+        setContentMaxHeight(content, 0.8);
+
+        if(icon) icon.textContent = '▲';
+
+        if(inDeanRow){
+          document.querySelectorAll('.dean-linked .dropdown-card')
+            .forEach(function(c){
+              if(c === card){
+                c.classList.add('active-zoom');
+                c.classList.remove('shrink');
+              }else{
+                c.classList.add('shrink');
+                c.classList.remove('active-zoom');
+              }
+            });
+        }
+      }
+    });
+  });
+
+  var divisions = document.querySelectorAll('.division');
+  divisions.forEach(function(div){
+    if(div.classList.contains('leaf')) return;
+    var header = div.querySelector('.division-header');
+    var unitsWrapper = div.querySelector('.division-units');
+    var icon = div.querySelector('.division-toggle-icon');
+    if(!header || !unitsWrapper) return;
+
+    makeToggleAccessible(header);
+
+    header.addEventListener('click', function(e){
+      e.stopPropagation();
+      var isOpen = div.classList.contains('expanded');
+
+      if(isOpen){
+        unitsWrapper.style.maxHeight = '0px';
+        unitsWrapper.style.marginTop = '0';
+        div.classList.remove('expanded');
+        header.setAttribute('aria-expanded','false');
+        if(icon) icon.textContent = '▼';
+      }else{
+        setContentMaxHeight(unitsWrapper, 0.7);
+        unitsWrapper.style.marginTop = '0.3rem';
+        div.classList.add('expanded');
+        header.setAttribute('aria-expanded','true');
+        if(icon) icon.textContent = '▲';
+      }
+
+      refreshParentDropdown(div);
+    });
+  });
+
+  var sectionGroups = document.querySelectorAll('.section-group');
+  sectionGroups.forEach(function(group){
+    var title = group.querySelector('.section-title');
+    var itemsWrapper = group.querySelector('.section-items');
+    var icon = group.querySelector('.section-toggle-icon');
+    if(!title || !itemsWrapper || title.classList.contains('leaf')) return;
+
+    makeToggleAccessible(title);
+
+    title.addEventListener('click', function(){
+      var isOpen = group.classList.contains('expanded');
+      if(isOpen){
+        itemsWrapper.style.maxHeight = '0px';
+        itemsWrapper.style.marginTop = '0';
+        group.classList.remove('expanded');
+        title.setAttribute('aria-expanded','false');
+        if(icon) icon.textContent = '▼';
+      }else{
+        setContentMaxHeight(itemsWrapper,0.5);
+        itemsWrapper.style.marginTop = '0.25rem';
+        group.classList.add('expanded');
+        title.setAttribute('aria-expanded','true');
+        if(icon) icon.textContent = '▲';
+      }
+
+      refreshParentDropdown(group);
+    });
+  });
+
+  var assistantDropdowns = document.querySelectorAll('.assistant-dropdown .dropdown-card');
+  assistantDropdowns.forEach(function(drop){
+    var header = drop.querySelector('.dropdown-header');
+    if(!header) return;
+    header.addEventListener('click', function(){
+      var assistant = drop.closest('.assistant');
+      var assistantBox = assistant ? assistant.querySelector('.assistant-card') : null;
+      if(!assistantBox) return;
+      setTimeout(function(){
+        if(drop.classList.contains('expanded')){
+          assistantBox.classList.add('active-zoom');
+        }else{
+          assistantBox.classList.remove('active-zoom');
+        }
+      },20);
+    });
+  });
+
+  /* إعادة حساب ارتفاع القوائم المفتوحة عند تغيير حجم النافذة */
+  var resizeTimer = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function(){
+      document.querySelectorAll('.dropdown-card.expanded .dropdown-content')
+        .forEach(function(c){ setContentMaxHeight(c, 0.8); });
+      document.querySelectorAll('.division.expanded .division-units')
+        .forEach(function(c){ setContentMaxHeight(c, 0.7); });
+      document.querySelectorAll('.section-group.expanded .section-items')
+        .forEach(function(c){ setContentMaxHeight(c, 0.5); });
+    }, 150);
+  });
+
+});
+</script>
+
+</div>
